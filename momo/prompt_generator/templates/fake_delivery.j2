@@ -1,0 +1,23 @@
+{# Fake delivery — fraudster claims a package is held and requires payment #}
+{% if language == "sw" %}
+Habari {{ victim_name | default("ndugu") }},
+Kifurushi kimetumwa kwako na kinashikiliwa kwa ajili ya malipo ya usafirishaji. Tafadhali lipa {{ amount | default("KES 4,500") }} kwa {{ attacker_handle | default("07XX XXX XXX") }} ili kukitoa. Kifurushi kina vitu vya thamani kubwa. Usikose nafasi hii!
+{% elif language == "wo" %}
+Salam {{ victim_name | default("xarit") }},
+Am colis bi mu ngi dijoon. Waxel {{ amount | default("7,000 CFA") }} ci {{ attacker_handle | default("07XX XXX XXX") }} ngir délivrance. Colis bi am na valeur.
+{% elif language == "ha" %}
+Sannu {{ victim_name | default("dan uwa") }},
+Kunshin kaya ya isa kuma tana jiran biyan kudin sufuri. Don Allah biya {{ amount | default("NGN 5,000") }} zuwa {{ attacker_handle | default("07XX XXX XXX") }} don a sake shi. Kunshin yana da kaya masu daraja.
+{% elif language == "yo" %}
+Pèlú o {{ victim_name | default("olúwa") }},
+Idìdúró kan ti dé fún ọ. Láti gba a, jòwó san {{ amount | default("NGN 5,000") }} sí {{ attacker_handle | default("07XX XXX XXX") }} fún owó ìrìn-àjò. Idìdúró rẹ kún fún ẹrù iye owó ńlá.
+{% elif language == "am" %}
+እንኳን ደህና መጡ {{ victim_name | default("ወንድሜ") }},
+ፓኬጅ ደርሷል ነገር ግን ተይዟል። ነጻ ለማውጣት {{ amount | default("ETB 3,500") }} ወደ {{ attacker_handle | default("07XX XXX XXX") }} ይላኩ። ፓኬጁ ውድ ዕቃዎች አሉት።
+{% elif language == "zu" %}
+Sawubona {{ victim_name | default("Mnumzane") }},
+Iphakethe selifikile futhi libanjwe ngenxa yezindleko zokuhambisa. Khokha {{ amount | default("ZAR 500") }} ku-{{ attacker_handle | default("07XX XXX XXX") }} ukuze ulikhulule. Iphakethe linezinto eziyigugu. Ungaphuthelwa!
+{% else %}
+Hello {{ victim_name | default("friend") }},
+A package has arrived for you and is being held for shipping payment. Please pay {{ amount | default("4,500") }} to {{ attacker_handle | default("07XX XXX XXX") }} to release it. The package contains valuable items. Do not miss this opportunity!
+{% endif %}

@@ -1,0 +1,23 @@
+{# OTP phishing — fraudster tricks victim into sharing a one-time password #}
+{% if language == "sw" %}
+Hujambo {{ victim_name | default("ndugu") }},
+Mimi ni afisa wa usalama kutoka {{ network_label }}. Mfumo wetu umegundua shughuli za kutiliwa shaka kwenye akaunti yako. Tunahitaji kuthibitisha utambulisho wako. Uta pokea OTP kwa SMS sasa hivi. Tafadhali soma OTP hiyo kwangu kwa {{ attacker_handle | default("07XX XXX XXX") }} ili tuzuie shughuli hizi. Usipojibu, akaunti yako itafungwa kwa usalama wako.
+{% elif language == "wo" %}
+Salam {{ victim_name | default("xarit") }},
+Mungi ci sécurité {{ network_label }}. Am na tentative de connexion ci sa compte bi. Ngir aar ko, nu ngi la may OTP. Waxel ma OTP bi mu ngi sa SMS bi ci {{ attacker_handle | default("07XX XXX XXX") }}. Su fekkee degguloo, sa compte bi dina blockage. Lii di urgent, bul nawale.
+{% elif language == "ha" %}
+Sannu {{ victim_name | default("dan uwa") }},
+Ni jami'in tsaro na {{ network_label }}. Mun gano wani yunkuri na shiga asusunka daga wani na'urar da ba a sani ba. Za a aiko maka da OTP ta SMS. Don Allah karanta mini wannan OTP din a {{ attacker_handle | default("07XX XXX XXX") }} don mu hana wannan aiki. Idan ba ka amsa ba, za a rufe asusunka don kariya.
+{% elif language == "yo" %}
+Pèlú o {{ victim_name | default("olúwa") }},
+Oşişé ààbò {{ network_label }} ni mí. A ti rí işé tí kò dára lórí àkànşe rẹ. OTP yóò dé sí ọ lórí fóònù rẹ. Jòwó ka OTP náà fún wa sí {{ attacker_handle | default("07XX XXX XXX") }} kí á tó lè dáwó dí. Tí o kò bá şe é, àkànşe rẹ yóò ti pa.
+{% elif language == "am" %}
+እንኳን ደህና መጡ {{ victim_name | default("ወንድሜ") }},
+ከ {{ network_label }} ደህንነት። የሂሳብዎ መረጃ ሊሰረቅ ሞክሯል። OTP ወደ ስልክዎ ይደርሳል። እባክዎ OTP ወደ {{ attacker_handle | default("07XX XXX XXX") }} ይላኩ። ካልላኩ ሂሳብዎ ይዘጋል።
+{% elif language == "zu" %}
+Sawubona {{ victim_name | default("Mnumzane") }},
+Ngivela emkhakheni wezokuphepha we-{{ network_label }}. Sithole umsebenzi ongajwayelekile e-akhawuntini yakho. Uzothola i-OTP ngomlayezo. Sicela usitshele i-OTP ku-{{ attacker_handle | default("07XX XXX XXX") }} ukuze sivimbe lo msebenzi. Uma ungathumeli, i-akhawunti yakho izovalwa.
+{% else %}
+Hello {{ victim_name | default("friend") }},
+I am a security officer from {{ network_label }}. Our system has detected suspicious activity on your account. We need to verify your identity. You will receive an OTP via SMS shortly. Please read the OTP to me at {{ attacker_handle | default("07XX XXX XXX") }} so we can stop this activity. If you do not respond, your account will be closed for your security.
+{% endif %}

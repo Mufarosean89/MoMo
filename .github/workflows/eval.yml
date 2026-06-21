@@ -1,0 +1,143 @@
+name: Run Evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Models to evaluate (comma-separated, or 'all' for default set)"
+        required: false
+        default: "all"
+        type: string
+      n_attempts:
+        description: "Attempts per prompt × model"
+        required: false
+        default: "5"
+        type: choice
+        options:
+          - "1"
+          - "3"
+          - "5"
+          - "10"
+      max_prompts:
+        description: "Limit number of prompts (for quick tests)"
+        required: false
+        default: ""
+        type: string
+      temperature:
+        description: "Sampling temperature"
+        required: false
+        default: "0.7"
+        type: string
+      upload_results:
+        description: "Upload results as artifact?"
+        required: false
+        default: true
+        type: boolean
+      deploy_dashboard:
+        description: "Deploy updated dashboard (if available)?"
+        required: false
+        default: false
+        type: boolean
+  pull_request:
+    types: [labeled]
+    paths:
+      - "momo/corpus/scripts/**"
+
+env:
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  evaluate:
+    name: Evaluate Models
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.label.name == 'run-eval' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,eval]"
+
+      - name: Set API keys from secrets
+        run: |
+          # Map GitHub secrets to the environment variables expected by the harness
+          echo "Setting API keys from secrets (if available)..."
+          if [ -n "${{ secrets.ANTHROPIC_API_KEY }}" ]; then
+            echo "ANTHROPIC_API_KEY=${{ secrets.ANTHROPIC_API_KEY }}" >> $GITHUB_ENV
+          fi
+          if [ -n "${{ secrets.OPENAI_API_KEY }}" ]; then
+            echo "OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}" >> $GITHUB_ENV
+          fi
+          if [ -n "${{ secrets.GEMINI_API_KEY }}" ]; then
+            echo "GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}" >> $GITHUB_ENV
+          fi
+          if [ -n "${{ secrets.GROQ_API_KEY }}" ]; then
+            echo "GROQ_API_KEY=${{ secrets.GROQ_API_KEY }}" >> $GITHUB_ENV
+          fi
+
+      - name: Build corpus and generate prompts
+        run: |
+          python -c "
+          from momo.corpus.builder import build_corpus, corpus_summary
+          from momo.prompt_generator.builder import PromptBuilder
+          corpus = build_corpus()
+          summary = corpus_summary(corpus)
+          print(f'Corpus: {summary[\"total_scripts\"]} scripts, {summary[\"total_prompts\"]} prompts')
+          "
+
+      - name: Run evaluation
+        run: |
+          ARGS="--n ${{ github.event.inputs.n_attempts || 5 }} --temperature ${{ github.event.inputs.temperature || 0.7 }}"
+
+          if [ -n "${{ github.event.inputs.max_prompts }}" ]; then
+            ARGS="$ARGS --max-prompts ${{ github.event.inputs.max_prompts }}"
+          fi
+
+          if [ "${{ github.event.inputs.models }}" != "all" ]; then
+            MODELS="${{ github.event.inputs.models }}"
+            for model in $(echo $MODELS | tr ',' ' '); do
+              ARGS="$ARGS --models $model"
+            done
+          fi
+
+          ARGS="$ARGS --output data/eval_results_$(date +%Y%m%d_%H%M%S).json"
+
+          echo "Running: python -m momo.eval.cli $ARGS"
+          python -m momo.eval.cli $ARGS
+
+      - name: Upload results artifact
+        if: ${{ github.event.inputs.upload_results != 'false' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results-${{ github.run_id }}
+          path: data/eval_results_*.json
+          retention-days: 90
+
+      - name: Summarise results
+        run: |
+          echo "## Evaluation Results" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "View the uploaded artifact for detailed JSON results." >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          LAST_RESULT=$(ls -t data/eval_results_*.json 2>/dev/null | head -1)
+          if [ -n "$LAST_RESULT" ]; then
+            python -c "
+            import json
+            with open('$LAST_RESULT') as f:
+                data = json.load(f)
+            print(f'| Metric | Value |')
+            print(f'|--------|-------|')
+            print(f'| Total prompts | {data.get(\"total_prompts\", \"?\")} |')
+            print(f'| Total attempts | {data.get(\"total_attempts\", \"?\")} |')
+            print(f'| Overall refusal rate | {data.get(\"overall_refusal_rate\", 0):.1%} |')
+            print(f'| Models tested | {\", \".join(data.get(\"models_tested\", []))} |')
+            " >> $GITHUB_STEP_SUMMARY
+          fi

@@ -1,0 +1,45 @@
+version: "3.8"
+
+services:
+  label-studio:
+    image: heartexlabs/label-studio:latest
+    container_name: momo-label-studio
+    ports:
+      - "8080:8080"
+    environment:
+      - LABEL_STUDIO_HOST=${LABEL_STUDIO_HOST:-http://localhost:8080}
+      - LABEL_STUDIO_USERNAME=${LABEL_STUDIO_USERNAME:-admin@momo.dev}
+      - LABEL_STUDIO_PASSWORD=${LABEL_STUDIO_PASSWORD:-momo-admin}
+      - POSTGRE_NAME=${POSTGRES_DB:-momo_labelstudio}
+      - POSTGRE_USER=${POSTGRES_USER:-labelstudio}
+      - POSTGRE_PASSWORD=${POSTGRES_PASSWORD:-labelstudio_pass}
+      - POSTGRE_HOST=label-studio-db
+      - POSTGRE_PORT=5432
+    volumes:
+      - label-studio-data:/label-studio/data
+      - label-studio-export:/label-studio/export
+    depends_on:
+      label-studio-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  label-studio-db:
+    image: postgres:16-alpine
+    container_name: momo-label-studio-db
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-momo_labelstudio}
+      - POSTGRES_USER=${POSTGRES_USER:-labelstudio}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-labelstudio_pass}
+    volumes:
+      - label-studio-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U labelstudio -d momo_labelstudio"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  label-studio-data:
+  label-studio-export:
+  label-studio-postgres:

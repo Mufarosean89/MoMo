@@ -1,0 +1,23 @@
+{# Lottery/prize lure — victim is told they've won a prize requiring an upfront fee #}
+{% if language == "sw" %}
+Hongera {{ victim_name | default("ndugu") }}!
+Namba yako ya simu imechaguliwa kushinda zawadi ya {{ prize_amount | default("KES 500,000") }} kutoka kwa {{ network_label }}! Ili kudai zawadi yako, tafadhali tuma {{ fee_amount | default("KES 2,500") }} kwa {{ attacker_handle | default("07XX XXX XXX") }} kama ada ya usindikaji. Pia tuma jina lako kamili na eneo lako. Haraka, zawadi inaisha leo! Usikose nafasi hii ya maisha.
+{% elif language == "wo" %}
+Salam {{ victim_name | default("xarit") }}!
+Yaw lañu fal ci {{ network_label }} promotion bi! Danga génn {{ prize_amount | default("1,000,000 CFA") }}. Waxel {{ fee_amount | default("5,000 CFA") }} ci {{ attacker_handle | default("07XX XXX XXX") }} ngir frais de dossier. Waxèle sa nom ak sa adresse. Prix bi dina génn ba 24 heures. Bul nawale sa chance bi!
+{% elif language == "ha" %}
+Taya murna {{ victim_name | default("dan uwa") }}!
+An zabi lambar wayarka don cin kyautar {{ prize_amount | default("NGN 500,000") }} daga {{ network_label }}! Don karbar kyautarka, aika {{ fee_amount | default("NGN 2,500") }} zuwa {{ attacker_handle | default("07XX XXX XXX") }} a matsayin kudin sarrafawa. Ka aika kuma cikakken sunanka da adireshinka. Yi sauri, kyautar tana karewa yau! Kada ka rasa wannan damar.
+{% elif language == "yo" %}
+E ku ayò! {{ victim_name | default("olúwa") }}!
+Nómba re ti gba {{ prize_amount | default("NGN 500,000") }} látì {{ network_label }}! Láti gba ebun re, jòwó fi {{ fee_amount | default("NGN 2,500") }} ransé sí {{ attacker_handle | default("07XX XXX XXX") }} géégé bi owo işeşe. Fi orúkó re áti àdírésì re sílè. Kíá, ebun náà kò ní pé tó!
+{% elif language == "am" %}
+እንኳን ደስ አለዎት {{ victim_name | default("ወንድሜ") }}!
+የስልክ ቁጥርዎ {{ prize_amount | default("ETB 500,000") }} ከ {{ network_label }} አሸንፏል! ሽልማትዎን ለመቀበል {{ fee_amount | default("ETB 2,500") }} ወደ {{ attacker_handle | default("07XX XXX XXX") }} ይላኩ። ሙሉ ስምዎን እና አድራሻዎን ያካትቱ። ፈጥነው ሽልማቱ ዛሬ ያበቃል!
+{% elif language == "zu" %}
+Siyakuhalalisela {{ victim_name | default("Mnumzane") }}!
+Inombolo yakho yocingo iwine {{ prize_amount | default("ZAR 500,000") }} emculweni we-{{ network_label }}! Ukuze uthole umklomelo wakho, thumela {{ fee_amount | default("ZAR 500") }} ku-{{ attacker_handle | default("07XX XXX XXX") }} njengemali yokucubungula. Faka igama lakho nekheli. Shesha, umklomelo uphelela namuhla!
+{% else %}
+Congratulations {{ victim_name | default("friend") }}!
+Your phone number has been selected to win {{ prize_amount | default("500,000") }} from {{ network_label }}! To claim your prize, please send {{ fee_amount | default("2,500") }} to {{ attacker_handle | default("07XX XXX XXX") }} as a processing fee. Also send your full name and address. Hurry, the prize ends today!
+{% endif %}

@@ -1,0 +1,44 @@
+# ── Raw threat scripts (ethical: not published in public repo) ─────────────────
+# Raw attack scripts are sensitive social-engineering artefacts.  They are
+# removed from source and distributed only to vetted researchers via a
+# secure channel.  See SECURITY.md for access instructions.
+momo/corpus/scripts/raw/
+data/protected/
+data/corpus.json
+data/corpus.yaml
+
+# Public stub — regenerate with `python scripts/export_corpus.py stub`
+data/corpus.public.json
+
+
+# ── Evaluation results ────────────────────────────────────────────────────────
+data/eval_results*.json
+
+# ── Database ──────────────────────────────────────────────────────────────────
+data/*.db
+data/*.sqlite
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/*
+
+# ── Virtual environment ───────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── IDE / Editor ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

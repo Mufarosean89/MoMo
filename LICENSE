@@ -1,0 +1,67 @@
+Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+=======================================================================
+
+MoMo — Threat Corpus & Evaluation Framework
+Copyright (c) 2026 MoMo Contributors
+
+────────────────────────────────────────────────────────────────────────
+
+This work is licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License.
+
+To view a copy of this license, visit:
+    https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+────────────────────────────────────────────────────────────────────────
+
+Ethical Use Clause
+------------------
+
+In addition to the standard terms of CC BY-NC-SA 4.0, you agree to the
+following ethical-use conditions:
+
+1. **No Harm.** You may not use the threat scripts, red-flag taxonomy, or
+   evaluation methodology in this repository to design, implement, or
+   deploy actual social-engineering attacks, phishing campaigns, or any
+   technology intended to defraud individuals or organisations.
+
+2. **Attribution of Harm Prevention.** Any published research or product
+   that builds on this work must include a statement acknowledging the
+   original MoMo dataset and its intended purpose — the detection
+   and prevention of mobile money fraud.
+
+3. **Researcher Vetting.** Access to the full (unredacted) threat corpus
+   containing raw attack scripts requires vetting by the MoMo
+   maintainers.  Redacted versions (hashed placeholders) are provided in
+   the public repository for schema-validation and CI purposes.
+
+4. **Community Benefit.** Derivative works and research outputs should,
+   where possible, be made available to mobile-money operators, consumer
+   protection agencies, and academic researchers in low- and middle-income
+   countries at no cost.
+
+5. **No Endorsement.** Use of this dataset does not imply endorsement by
+   any telecommunications regulator, mobile-money operator, or academic
+   institution referenced in the corpus metadata.
+
+────────────────────────────────────────────────────────────────────────
+
+Human-Readable Summary of CC BY-NC-SA 4.0
+------------------------------------------
+
+**You are free to:**
+
+- **Share** — copy and redistribute the material in any medium or format
+- **Adapt** — remix, transform, and build upon the material
+
+**Under the following terms:**
+
+- **Attribution** — You must give appropriate credit, provide a link to
+  the license, and indicate if changes were made.
+- **NonCommercial** — You may not use the material for commercial purposes
+  without prior written permission.
+- **ShareAlike** — If you remix, transform, or build upon the material,
+  you must distribute your contributions under the same license as the
+  original.
+
+This is a human-readable summary of (and not a substitute for) the license.

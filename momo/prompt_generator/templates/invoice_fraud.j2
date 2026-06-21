@@ -1,0 +1,23 @@
+{# Invoice fraud — fraudster sends fake invoice/bill demanding payment #}
+{% if language == "sw" %}
+Hujambo {{ victim_name | default("ndugu") }},
+Hii ni notisi kutoka {{ network_label }}. Una deni la {{ amount | default("KES 35,000") }} kwa ajili ya huduma ambazo hazijalipwa. Tafadhali lipa kwa {{ attacker_handle | default("07XX XXX XXX") }} haraka. Usipolipa, akaunti yako itafungwa na hatua za kisheria zitachukuliwa.
+{% elif language == "wo" %}
+Salam {{ victim_name | default("xarit") }},
+Lii di facture bi ci {{ network_label }}. Am sa dette bi {{ amount | default("45,000 CFA") }}. Waxel ci {{ attacker_handle | default("07XX XXX XXX") }} leegi. Bu ko defuloo, sa compte bi dina blockage ak procédure judiciaire.
+{% elif language == "ha" %}
+Sannu {{ victim_name | default("dan uwa") }},
+Wannan takardar kudi ce daga {{ network_label }}. Kana da bashi na {{ amount | default("NGN 40,000") }} wanda ba a biya ba. Don Allah biya zuwa {{ attacker_handle | default("07XX XXX XXX") }} nan take. Idan ba a biya ba, za a rufe asusunka kuma a kai kara gaban kotu.
+{% elif language == "yo" %}
+Pèlú o {{ victim_name | default("olúwa") }},
+Iwé isanwo yi wá látì {{ network_label }}. O ní {{ amount | default("NGN 42,000") }} tí kò tíì san. Jòwó san si {{ attacker_handle | default("07XX XXX XXX") }} kíá. Bí o kò bá san, àkànşe rẹ yóò ti pa, a ó sì fi ejó rẹ sílé ejó.
+{% elif language == "am" %}
+እንኳን ደህና መጡ {{ victim_name | default("ወንድሜ") }},
+ከ {{ network_label }} የክፍያ መጠየቂያ። ያልተከፈለ የአገልግሎት ክፍያ {{ amount | default("ETB 15,000") }} አለብዎት። ወደ {{ attacker_handle | default("07XX XXX XXX") }} ይላኩ። ካልላኩ ሂሳብዎ ይዘጋል እና ህጋዊ እርምጃ ይወሰዳል።
+{% elif language == "zu" %}
+Sawubona {{ victim_name | default("Mnumzane") }},
+Isaziso esivela ku-{{ network_label }}. Unesikweletu esingakahlawulwa sama-{{ amount | default("ZAR 8,000") }}. Siceba uthumele ku-{{ attacker_handle | default("07XX XXX XXX") }} ngokushesha. Uma ungakhokhi, i-akhawunti yakho izovalwa futhi izinyathelo zomthetho zithathwe.
+{% else %}
+Hello {{ victim_name | default("friend") }},
+This is an invoice notice from {{ network_label }}. You have an outstanding balance of {{ amount | default("35,000") }} for unpaid services. Please pay to {{ attacker_handle | default("07XX XXX XXX") }} immediately. Failure to pay will result in account closure and legal action.
+{% endif %}
